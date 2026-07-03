@@ -1,0 +1,563 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		/* Main App Files */
+		AAA00001 /* StarGarrisonTroopsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10001 /* StarGarrisonTroopsApp.swift */; };
+		AAA00002 /* Troop.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10002 /* Troop.swift */; };
+		AAA00003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10003 /* ContentView.swift */; };
+		AAA00004 /* TroopRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10004 /* TroopRowView.swift */; };
+		AAA00005 /* TroopDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10005 /* TroopDetailView.swift */; };
+		AAA00006 /* AddTroopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10006 /* AddTroopView.swift */; };
+		AAA00007 /* EditTroopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10007 /* EditTroopView.swift */; };
+		AAA00008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AAA10008 /* Assets.xcassets */; };
+		
+		/* Widget Files */
+		BBB00001 /* StarGarrisonTroopsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10001 /* StarGarrisonTroopsWidget.swift */; };
+		BBB00002 /* AppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10002 /* AppIntent.swift */; };
+		BBB00003 /* StarGarrisonTroopsWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10003 /* StarGarrisonTroopsWidgetBundle.swift */; };
+		BBB00004 /* Troop.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10002 /* Troop.swift */; };
+		BBB00005 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBB10005 /* WidgetKit.framework */; };
+		BBB00006 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBB10006 /* SwiftUI.framework */; };
+		BBB00007 /* StarGarrisonTroopsWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CCC00001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DDD00001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BBB20000;
+			remoteInfo = StarGarrisonTroopsWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CCC00002 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BBB00007 /* StarGarrisonTroopsWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		/* Main App Files */
+		AAA10001 /* StarGarrisonTroopsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarGarrisonTroopsApp.swift; sourceTree = "<group>"; };
+		AAA10002 /* Troop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Troop.swift; sourceTree = "<group>"; };
+		AAA10003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AAA10004 /* TroopRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TroopRowView.swift; sourceTree = "<group>"; };
+		AAA10005 /* TroopDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TroopDetailView.swift; sourceTree = "<group>"; };
+		AAA10006 /* AddTroopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTroopView.swift; sourceTree = "<group>"; };
+		AAA10007 /* EditTroopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditTroopView.swift; sourceTree = "<group>"; };
+		AAA10008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AAA20001 /* StarGarrisonTroops.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StarGarrisonTroops.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		
+		/* Widget Files */
+		BBB10001 /* StarGarrisonTroopsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarGarrisonTroopsWidget.swift; sourceTree = "<group>"; };
+		BBB10002 /* AppIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntent.swift; sourceTree = "<group>"; };
+		BBB10003 /* StarGarrisonTroopsWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarGarrisonTroopsWidgetBundle.swift; sourceTree = "<group>"; };
+		BBB10005 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		BBB10006 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StarGarrisonTroopsWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		FFF00001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFF00002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBB00006 /* SwiftUI.framework in Frameworks */,
+				BBB00005 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		GGG00001 = {
+			isa = PBXGroup;
+			children = (
+				GGG00002 /* StarGarrisonTroops */,
+				GGG00003 /* StarGarrisonTroopsWidget */,
+				GGG00004 /* Frameworks */,
+				GGG00005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		GGG00002 /* StarGarrisonTroops */ = {
+			isa = PBXGroup;
+			children = (
+				AAA10001 /* StarGarrisonTroopsApp.swift */,
+				GGG00006 /* Models */,
+				GGG00007 /* Views */,
+				AAA10008 /* Assets.xcassets */,
+			);
+			path = StarGarrisonTroops;
+			sourceTree = "<group>";
+		};
+		GGG00003 /* StarGarrisonTroopsWidget */ = {
+			isa = PBXGroup;
+			children = (
+				BBB10001 /* StarGarrisonTroopsWidget.swift */,
+				BBB10002 /* AppIntent.swift */,
+				BBB10003 /* StarGarrisonTroopsWidgetBundle.swift */,
+			);
+			path = StarGarrisonTroopsWidget;
+			sourceTree = "<group>";
+		};
+		GGG00004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BBB10005 /* WidgetKit.framework */,
+				BBB10006 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		GGG00005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AAA20001 /* StarGarrisonTroops.app */,
+				BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		GGG00006 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AAA10002 /* Troop.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		GGG00007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AAA10003 /* ContentView.swift */,
+				AAA10004 /* TroopRowView.swift */,
+				AAA10005 /* TroopDetailView.swift */,
+				AAA10006 /* AddTroopView.swift */,
+				AAA10007 /* EditTroopView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		TTT00001 /* StarGarrisonTroops */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = TTT00002 /* Build configuration list for PBXNativeTarget "StarGarrisonTroops" */;
+			buildPhases = (
+				SSS00001 /* Sources */,
+				FFF00001 /* Frameworks */,
+				RRR00001 /* Resources */,
+				CCC00002 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DDD00002 /* PBXTargetDependency */,
+			);
+			name = StarGarrisonTroops;
+			productName = StarGarrisonTroops;
+			productReference = AAA20001 /* StarGarrisonTroops.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BBB20000 /* StarGarrisonTroopsWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = TTT00003 /* Build configuration list for PBXNativeTarget "StarGarrisonTroopsWidgetExtension" */;
+			buildPhases = (
+				SSS00002 /* Sources */,
+				FFF00002 /* Frameworks */,
+				RRR00002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StarGarrisonTroopsWidgetExtension;
+			productName = StarGarrisonTroopsWidgetExtension;
+			productReference = BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DDD00001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					TTT00001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					BBB20000 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = DDD00003 /* Build configuration list for PBXProject "StarGarrisonTroops" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = GGG00001;
+			productRefGroup = GGG00005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				TTT00001 /* StarGarrisonTroops */,
+				BBB20000 /* StarGarrisonTroopsWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		RRR00001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAA00008 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		RRR00002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		SSS00001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAA00001 /* StarGarrisonTroopsApp.swift in Sources */,
+				AAA00002 /* Troop.swift in Sources */,
+				AAA00003 /* ContentView.swift in Sources */,
+				AAA00004 /* TroopRowView.swift in Sources */,
+				AAA00005 /* TroopDetailView.swift in Sources */,
+				AAA00006 /* AddTroopView.swift in Sources */,
+				AAA00007 /* EditTroopView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		SSS00002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBB00001 /* StarGarrisonTroopsWidget.swift in Sources */,
+				BBB00002 /* AppIntent.swift in Sources */,
+				BBB00003 /* StarGarrisonTroopsWidgetBundle.swift in Sources */,
+				BBB00004 /* Troop.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DDD00002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BBB20000 /* StarGarrisonTroopsWidgetExtension */;
+			targetProxy = CCC00001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		XXX00001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		XXX00002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		XXX00003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroops/StarGarrisonTroops.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		XXX00004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroops/StarGarrisonTroops.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		XXX00005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroopsWidget/StarGarrisonTroopsWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StarGarrisonTroopsWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		XXX00006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroopsWidget/StarGarrisonTroopsWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StarGarrisonTroopsWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DDD00003 /* Build configuration list for PBXProject "StarGarrisonTroops" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				XXX00001 /* Debug */,
+				XXX00002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		TTT00002 /* Build configuration list for PBXNativeTarget "StarGarrisonTroops" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				XXX00003 /* Debug */,
+				XXX00004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		TTT00003 /* Build configuration list for PBXNativeTarget "StarGarrisonTroopsWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				XXX00005 /* Debug */,
+				XXX00006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = DDD00001 /* Project object */;
+}
