@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		/* Main App Files */
-		AAA00001 /* StarGarrisonTroopsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10001 /* StarGarrisonTroopsApp.swift */; };
+		AAA00001 /* ImperialDispatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10001 /* ImperialDispatchApp.swift */; };
 		AAA00002 /* Troop.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10002 /* Troop.swift */; };
 		AAA00003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10003 /* ContentView.swift */; };
 		AAA00004 /* TroopRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10004 /* TroopRowView.swift */; };
@@ -16,15 +16,16 @@
 		AAA00006 /* AddTroopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10006 /* AddTroopView.swift */; };
 		AAA00007 /* EditTroopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10007 /* EditTroopView.swift */; };
 		AAA00008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AAA10008 /* Assets.xcassets */; };
+		AAA00009 /* ImperialTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10009 /* ImperialTheme.swift */; };
 		
 		/* Widget Files */
-		BBB00001 /* StarGarrisonTroopsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10001 /* StarGarrisonTroopsWidget.swift */; };
+		BBB00001 /* ImperialDispatchWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10001 /* ImperialDispatchWidget.swift */; };
 		BBB00002 /* AppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10002 /* AppIntent.swift */; };
-		BBB00003 /* StarGarrisonTroopsWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10003 /* StarGarrisonTroopsWidgetBundle.swift */; };
+		BBB00003 /* ImperialDispatchWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB10003 /* ImperialDispatchWidgetBundle.swift */; };
 		BBB00004 /* Troop.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA10002 /* Troop.swift */; };
 		BBB00005 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBB10005 /* WidgetKit.framework */; };
 		BBB00006 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBB10006 /* SwiftUI.framework */; };
-		BBB00007 /* StarGarrisonTroopsWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BBB00007 /* ImperialDispatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BBB20001 /* ImperialDispatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -33,7 +34,7 @@
 			containerPortal = DDD00001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = BBB20000;
-			remoteInfo = StarGarrisonTroopsWidgetExtension;
+			remoteInfo = ImperialDispatchWidgetExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -44,7 +45,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				BBB00007 /* StarGarrisonTroopsWidgetExtension.appex in Embed Foundation Extensions */,
+				BBB00007 /* ImperialDispatchWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -53,7 +54,7 @@
 
 /* Begin PBXFileReference section */
 		/* Main App Files */
-		AAA10001 /* StarGarrisonTroopsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarGarrisonTroopsApp.swift; sourceTree = "<group>"; };
+		AAA10001 /* ImperialDispatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImperialDispatchApp.swift; sourceTree = "<group>"; };
 		AAA10002 /* Troop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Troop.swift; sourceTree = "<group>"; };
 		AAA10003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		AAA10004 /* TroopRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TroopRowView.swift; sourceTree = "<group>"; };
@@ -61,15 +62,16 @@
 		AAA10006 /* AddTroopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTroopView.swift; sourceTree = "<group>"; };
 		AAA10007 /* EditTroopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditTroopView.swift; sourceTree = "<group>"; };
 		AAA10008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AAA20001 /* StarGarrisonTroops.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StarGarrisonTroops.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AAA10009 /* ImperialTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImperialTheme.swift; sourceTree = "<group>"; };
+		AAA20001 /* ImperialDispatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImperialDispatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		
 		/* Widget Files */
-		BBB10001 /* StarGarrisonTroopsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarGarrisonTroopsWidget.swift; sourceTree = "<group>"; };
+		BBB10001 /* ImperialDispatchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImperialDispatchWidget.swift; sourceTree = "<group>"; };
 		BBB10002 /* AppIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntent.swift; sourceTree = "<group>"; };
-		BBB10003 /* StarGarrisonTroopsWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarGarrisonTroopsWidgetBundle.swift; sourceTree = "<group>"; };
+		BBB10003 /* ImperialDispatchWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImperialDispatchWidgetBundle.swift; sourceTree = "<group>"; };
 		BBB10005 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		BBB10006 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StarGarrisonTroopsWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBB20001 /* ImperialDispatchWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ImperialDispatchWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,32 +97,33 @@
 		GGG00001 = {
 			isa = PBXGroup;
 			children = (
-				GGG00002 /* StarGarrisonTroops */,
-				GGG00003 /* StarGarrisonTroopsWidget */,
+				GGG00002 /* ImperialDispatch */,
+				GGG00003 /* ImperialDispatchWidget */,
 				GGG00004 /* Frameworks */,
 				GGG00005 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		GGG00002 /* StarGarrisonTroops */ = {
+		GGG00002 /* ImperialDispatch */ = {
 			isa = PBXGroup;
 			children = (
-				AAA10001 /* StarGarrisonTroopsApp.swift */,
+				AAA10001 /* ImperialDispatchApp.swift */,
 				GGG00006 /* Models */,
 				GGG00007 /* Views */,
+				GGG00008 /* Theme */,
 				AAA10008 /* Assets.xcassets */,
 			);
-			path = StarGarrisonTroops;
+			path = ImperialDispatch;
 			sourceTree = "<group>";
 		};
-		GGG00003 /* StarGarrisonTroopsWidget */ = {
+		GGG00003 /* ImperialDispatchWidget */ = {
 			isa = PBXGroup;
 			children = (
-				BBB10001 /* StarGarrisonTroopsWidget.swift */,
+				BBB10001 /* ImperialDispatchWidget.swift */,
 				BBB10002 /* AppIntent.swift */,
-				BBB10003 /* StarGarrisonTroopsWidgetBundle.swift */,
+				BBB10003 /* ImperialDispatchWidgetBundle.swift */,
 			);
-			path = StarGarrisonTroopsWidget;
+			path = ImperialDispatchWidget;
 			sourceTree = "<group>";
 		};
 		GGG00004 /* Frameworks */ = {
@@ -135,8 +138,8 @@
 		GGG00005 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AAA20001 /* StarGarrisonTroops.app */,
-				BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */,
+				AAA20001 /* ImperialDispatch.app */,
+				BBB20001 /* ImperialDispatchWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -161,12 +164,20 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		GGG00008 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				AAA10009 /* ImperialTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		TTT00001 /* StarGarrisonTroops */ = {
+		TTT00001 /* ImperialDispatch */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = TTT00002 /* Build configuration list for PBXNativeTarget "StarGarrisonTroops" */;
+			buildConfigurationList = TTT00002 /* Build configuration list for PBXNativeTarget "ImperialDispatch" */;
 			buildPhases = (
 				SSS00001 /* Sources */,
 				FFF00001 /* Frameworks */,
@@ -178,14 +189,14 @@
 			dependencies = (
 				DDD00002 /* PBXTargetDependency */,
 			);
-			name = StarGarrisonTroops;
-			productName = StarGarrisonTroops;
-			productReference = AAA20001 /* StarGarrisonTroops.app */;
+			name = ImperialDispatch;
+			productName = ImperialDispatch;
+			productReference = AAA20001 /* ImperialDispatch.app */;
 			productType = "com.apple.product-type.application";
 		};
-		BBB20000 /* StarGarrisonTroopsWidgetExtension */ = {
+		BBB20000 /* ImperialDispatchWidgetExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = TTT00003 /* Build configuration list for PBXNativeTarget "StarGarrisonTroopsWidgetExtension" */;
+			buildConfigurationList = TTT00003 /* Build configuration list for PBXNativeTarget "ImperialDispatchWidgetExtension" */;
 			buildPhases = (
 				SSS00002 /* Sources */,
 				FFF00002 /* Frameworks */,
@@ -195,9 +206,9 @@
 			);
 			dependencies = (
 			);
-			name = StarGarrisonTroopsWidgetExtension;
-			productName = StarGarrisonTroopsWidgetExtension;
-			productReference = BBB20001 /* StarGarrisonTroopsWidgetExtension.appex */;
+			name = ImperialDispatchWidgetExtension;
+			productName = ImperialDispatchWidgetExtension;
+			productReference = BBB20001 /* ImperialDispatchWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -218,7 +229,7 @@
 					};
 				};
 			};
-			buildConfigurationList = DDD00003 /* Build configuration list for PBXProject "StarGarrisonTroops" */;
+			buildConfigurationList = DDD00003 /* Build configuration list for PBXProject "ImperialDispatch" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -231,8 +242,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				TTT00001 /* StarGarrisonTroops */,
-				BBB20000 /* StarGarrisonTroopsWidgetExtension */,
+				TTT00001 /* ImperialDispatch */,
+				BBB20000 /* ImperialDispatchWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -260,13 +271,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AAA00001 /* StarGarrisonTroopsApp.swift in Sources */,
+				AAA00001 /* ImperialDispatchApp.swift in Sources */,
 				AAA00002 /* Troop.swift in Sources */,
 				AAA00003 /* ContentView.swift in Sources */,
 				AAA00004 /* TroopRowView.swift in Sources */,
 				AAA00005 /* TroopDetailView.swift in Sources */,
 				AAA00006 /* AddTroopView.swift in Sources */,
 				AAA00007 /* EditTroopView.swift in Sources */,
+				AAA00009 /* ImperialTheme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,9 +286,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BBB00001 /* StarGarrisonTroopsWidget.swift in Sources */,
+				BBB00001 /* ImperialDispatchWidget.swift in Sources */,
 				BBB00002 /* AppIntent.swift in Sources */,
-				BBB00003 /* StarGarrisonTroopsWidgetBundle.swift in Sources */,
+				BBB00003 /* ImperialDispatchWidgetBundle.swift in Sources */,
 				BBB00004 /* Troop.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -286,7 +298,7 @@
 /* Begin PBXTargetDependency section */
 		DDD00002 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = BBB20000 /* StarGarrisonTroopsWidgetExtension */;
+			target = BBB20000 /* ImperialDispatchWidgetExtension */;
 			targetProxy = CCC00001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -416,13 +428,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroops/StarGarrisonTroops.entitlements;
+				CODE_SIGN_ENTITLEMENTS = ImperialDispatch/ImperialDispatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison";
+				INFOPLIST_KEY_CFBundleDisplayName = "Imperial Dispatch";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -433,7 +445,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imperialdispatch.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -446,13 +458,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroops/StarGarrisonTroops.entitlements;
+				CODE_SIGN_ENTITLEMENTS = ImperialDispatch/ImperialDispatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison";
+				INFOPLIST_KEY_CFBundleDisplayName = "Imperial Dispatch";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -463,7 +475,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imperialdispatch.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -476,13 +488,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroopsWidget/StarGarrisonTroopsWidgetExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = ImperialDispatchWidget/ImperialDispatchWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = StarGarrisonTroopsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison Widget";
+				INFOPLIST_FILE = ImperialDispatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Imperial Dispatch Widget";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -490,7 +502,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imperialdispatch.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -504,13 +516,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_ENTITLEMENTS = StarGarrisonTroopsWidget/StarGarrisonTroopsWidgetExtension.entitlements;
+				CODE_SIGN_ENTITLEMENTS = ImperialDispatchWidget/ImperialDispatchWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = StarGarrisonTroopsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Star Garrison Widget";
+				INFOPLIST_FILE = ImperialDispatchWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Imperial Dispatch Widget";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -518,7 +530,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stargarrison.troops.widget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.imperialdispatch.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -530,7 +542,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		DDD00003 /* Build configuration list for PBXProject "StarGarrisonTroops" */ = {
+		DDD00003 /* Build configuration list for PBXProject "ImperialDispatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				XXX00001 /* Debug */,
@@ -539,7 +551,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		TTT00002 /* Build configuration list for PBXNativeTarget "StarGarrisonTroops" */ = {
+		TTT00002 /* Build configuration list for PBXNativeTarget "ImperialDispatch" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				XXX00003 /* Debug */,
@@ -548,7 +560,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		TTT00003 /* Build configuration list for PBXNativeTarget "StarGarrisonTroopsWidgetExtension" */ = {
+		TTT00003 /* Build configuration list for PBXNativeTarget "ImperialDispatchWidgetExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				XXX00005 /* Debug */,

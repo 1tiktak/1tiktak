@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @main
-struct StarGarrisonTroopsApp: App {
+struct ImperialDispatchApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Troop.self,
@@ -10,7 +10,7 @@ struct StarGarrisonTroopsApp: App {
         let modelConfiguration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: false,
-            groupContainer: .identifier("group.com.stargarrison.troops")
+            groupContainer: .identifier("group.com.imperialdispatch.app")
         )
 
         do {
@@ -23,6 +23,8 @@ struct StarGarrisonTroopsApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .preferredColorScheme(.dark)
+                .tint(ImperialTheme.crimson)
         }
         .modelContainer(sharedModelContainer)
     }

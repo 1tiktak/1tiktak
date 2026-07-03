@@ -68,7 +68,7 @@ struct Provider: AppIntentTimelineProvider {
             let modelConfiguration = ModelConfiguration(
                 schema: schema,
                 isStoredInMemoryOnly: false,
-                groupContainer: .identifier("group.com.stargarrison.troops")
+                groupContainer: .identifier("group.com.imperialdispatch.app")
             )
             let container = try ModelContainer(for: schema, configurations: [modelConfiguration])
             
@@ -98,7 +98,29 @@ struct Provider: AppIntentTimelineProvider {
     }
 }
 
-struct StarGarrisonTroopsWidgetEntryView: View {
+// MARK: - Widget Theme
+
+enum WidgetTheme {
+    static let background = Color(red: 0.04, green: 0.05, blue: 0.07)
+    static let crimson = Color(red: 0.85, green: 0.15, blue: 0.11)
+    static let alertRed = Color(red: 1.0, green: 0.23, blue: 0.19)
+    static let holoGreen = Color(red: 0.30, green: 0.85, blue: 0.45)
+    static let gold = Color(red: 0.90, green: 0.72, blue: 0.25)
+    static let steel = Color(red: 0.55, green: 0.62, blue: 0.70)
+    static let textSecondary = Color(red: 0.55, green: 0.60, blue: 0.66)
+    static let border = Color(red: 0.20, green: 0.23, blue: 0.28)
+    
+    static let backgroundGradient = LinearGradient(
+        colors: [
+            Color(red: 0.06, green: 0.07, blue: 0.10),
+            Color(red: 0.02, green: 0.03, blue: 0.04)
+        ],
+        startPoint: .top,
+        endPoint: .bottom
+    )
+}
+
+struct ImperialDispatchWidgetEntryView: View {
     var entry: Provider.Entry
     @Environment(\.widgetFamily) var widgetFamily
     
@@ -122,82 +144,97 @@ struct StarGarrisonTroopsWidgetEntryView: View {
     }
 }
 
+struct WidgetHeader: View {
+    var body: some View {
+        HStack(spacing: 5) {
+            Image(systemName: "shield.lefthalf.filled")
+                .font(.system(size: 10))
+                .foregroundColor(WidgetTheme.crimson)
+            Text("IMPERIAL DISPATCH")
+                .font(.system(size: 9, design: .monospaced, weight: .black))
+                .tracking(1.5)
+                .foregroundColor(.white)
+            Spacer()
+        }
+    }
+}
+
 struct SmallWidgetView: View {
     let troops: [TroopWidgetData]
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Image(systemName: "person.3.fill")
-                    .font(.caption)
-                Text("STAR GARRISON")
-                    .font(.system(size: 9, weight: .bold))
-            }
-            .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 5) {
+            WidgetHeader()
+            
+            Rectangle()
+                .fill(WidgetTheme.crimson)
+                .frame(height: 1.5)
             
             if let nextTroop = troops.first {
                 Spacer()
                 
                 Text(nextTroop.eventName)
-                    .font(.headline)
-                    .fontWeight(.bold)
+                    .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                    .foregroundColor(.white)
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
                 
                 HStack(spacing: 4) {
                     Image(systemName: "calendar")
-                        .font(.caption2)
+                        .font(.system(size: 8))
                     Text(nextTroop.arrivalTime.formatted(date: .abbreviated, time: .omitted))
-                        .font(.caption2)
+                        .font(.system(size: 10, design: .monospaced))
                 }
-                .foregroundStyle(.secondary)
+                .foregroundColor(WidgetTheme.textSecondary)
                 
                 HStack(spacing: 4) {
                     Image(systemName: "clock")
-                        .font(.caption2)
+                        .font(.system(size: 8))
                     Text(nextTroop.arrivalTime.formatted(date: .omitted, time: .shortened))
-                        .font(.caption2)
+                        .font(.system(size: 10, design: .monospaced))
                 }
-                .foregroundStyle(.secondary)
+                .foregroundColor(WidgetTheme.textSecondary)
                 
                 Spacer()
                 
                 HStack {
                     if nextTroop.isConfirmed {
                         Image(systemName: "checkmark.seal.fill")
-                            .foregroundColor(.green)
-                            .font(.caption2)
+                            .foregroundColor(WidgetTheme.holoGreen)
+                            .font(.system(size: 10))
                     }
                     
                     Spacer()
                     
                     Text(relativeTimeString(for: nextTroop))
-                        .font(.caption2)
-                        .fontWeight(.semibold)
-                        .foregroundColor(nextTroop.isActive ? .green : .blue)
+                        .font(.system(size: 10, design: .monospaced, weight: .black))
+                        .tracking(1)
+                        .foregroundColor(nextTroop.isActive ? WidgetTheme.holoGreen : WidgetTheme.alertRed)
                 }
             } else {
                 Spacer()
-                Text("No upcoming troops")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Text("NO DEPLOYMENTS")
+                    .font(.system(size: 10, design: .monospaced, weight: .bold))
+                    .foregroundColor(WidgetTheme.textSecondary)
                 Spacer()
             }
         }
-        .containerBackground(.fill.tertiary, for: .widget)
+        .containerBackground(for: .widget) {
+            WidgetTheme.backgroundGradient
+        }
     }
     
     private func relativeTimeString(for troop: TroopWidgetData) -> String {
         if troop.isActive {
-            return "NOW"
+            return "ACTIVE"
         }
         let days = Calendar.current.dateComponents([.day], from: Date(), to: troop.arrivalTime).day ?? 0
         if days == 0 {
-            return "Today"
+            return "TODAY"
         } else if days == 1 {
-            return "Tomorrow"
+            return "T-1 DAY"
         } else {
-            return "In \(days) days"
+            return "T-\(days)D"
         }
     }
 }
@@ -206,86 +243,89 @@ struct MediumWidgetView: View {
     let troops: [TroopWidgetData]
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 7) {
             HStack {
-                Image(systemName: "person.3.fill")
-                    .font(.caption)
-                Text("STAR GARRISON")
-                    .font(.system(size: 10, weight: .bold))
-                Spacer()
-                Text("UPCOMING TROOPS")
-                    .font(.system(size: 9, weight: .medium))
-                    .foregroundStyle(.secondary)
+                WidgetHeader()
+                Text("DEPLOYMENTS")
+                    .font(.system(size: 8, design: .monospaced, weight: .medium))
+                    .tracking(1)
+                    .foregroundColor(WidgetTheme.textSecondary)
             }
+            
+            Rectangle()
+                .fill(WidgetTheme.crimson)
+                .frame(height: 1.5)
             
             if troops.isEmpty {
                 Spacer()
                 HStack {
                     Spacer()
-                    Text("No upcoming troops")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Text("NO DEPLOYMENTS LOGGED")
+                        .font(.system(size: 11, design: .monospaced, weight: .bold))
+                        .foregroundColor(WidgetTheme.textSecondary)
                     Spacer()
                 }
                 Spacer()
             } else {
                 ForEach(troops.prefix(2)) { troop in
-                    HStack(spacing: 10) {
-                        Circle()
-                            .fill(troop.isActive ? Color.green : Color.blue)
-                            .frame(width: 8, height: 8)
+                    HStack(spacing: 8) {
+                        Rectangle()
+                            .fill(troop.isActive ? WidgetTheme.holoGreen : WidgetTheme.crimson)
+                            .frame(width: 3, height: 28)
                         
                         VStack(alignment: .leading, spacing: 2) {
                             Text(troop.eventName)
-                                .font(.subheadline)
-                                .fontWeight(.semibold)
+                                .font(.system(size: 12, design: .monospaced, weight: .bold))
+                                .foregroundColor(.white)
                                 .lineLimit(1)
                             
-                            HStack(spacing: 8) {
+                            HStack(spacing: 6) {
                                 Text(troop.arrivalTime.formatted(date: .abbreviated, time: .shortened))
-                                    .font(.caption2)
+                                    .font(.system(size: 9, design: .monospaced))
                                 
                                 if !troop.city.isEmpty {
-                                    Text("•")
-                                        .font(.caption2)
-                                    Text(troop.city)
-                                        .font(.caption2)
+                                    Text("//")
+                                        .font(.system(size: 9, design: .monospaced))
+                                    Text(troop.city.uppercased())
+                                        .font(.system(size: 9, design: .monospaced))
                                 }
                             }
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(WidgetTheme.textSecondary)
                         }
                         
                         Spacer()
                         
-                        VStack(alignment: .trailing) {
+                        VStack(alignment: .trailing, spacing: 2) {
                             if troop.isConfirmed {
                                 Image(systemName: "checkmark.seal.fill")
-                                    .foregroundColor(.green)
-                                    .font(.caption)
+                                    .foregroundColor(WidgetTheme.holoGreen)
+                                    .font(.system(size: 9))
                             }
                             Text(relativeTimeString(for: troop))
-                                .font(.caption2)
-                                .fontWeight(.medium)
-                                .foregroundColor(troop.isActive ? .green : .blue)
+                                .font(.system(size: 9, design: .monospaced, weight: .black))
+                                .tracking(0.5)
+                                .foregroundColor(troop.isActive ? WidgetTheme.holoGreen : WidgetTheme.alertRed)
                         }
                     }
                 }
             }
         }
-        .containerBackground(.fill.tertiary, for: .widget)
+        .containerBackground(for: .widget) {
+            WidgetTheme.backgroundGradient
+        }
     }
     
     private func relativeTimeString(for troop: TroopWidgetData) -> String {
         if troop.isActive {
-            return "NOW"
+            return "ACTIVE"
         }
         let days = Calendar.current.dateComponents([.day], from: Date(), to: troop.arrivalTime).day ?? 0
         if days == 0 {
-            return "Today"
+            return "TODAY"
         } else if days == 1 {
-            return "Tomorrow"
+            return "T-1D"
         } else {
-            return "\(days)d"
+            return "T-\(days)D"
         }
     }
 }
@@ -294,31 +334,30 @@ struct LargeWidgetView: View {
     let troops: [TroopWidgetData]
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 9) {
             HStack {
-                Image(systemName: "person.3.fill")
-                    .font(.subheadline)
-                Text("STAR GARRISON")
-                    .font(.system(size: 12, weight: .bold))
-                Spacer()
-                Text("UPCOMING TROOPS")
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(.secondary)
+                WidgetHeader()
+                Text("STAR GARRISON // 501ST")
+                    .font(.system(size: 8, design: .monospaced, weight: .medium))
+                    .tracking(1)
+                    .foregroundColor(WidgetTheme.textSecondary)
             }
             
-            Divider()
+            Rectangle()
+                .fill(WidgetTheme.crimson)
+                .frame(height: 1.5)
             
             if troops.isEmpty {
                 Spacer()
                 HStack {
                     Spacer()
                     VStack(spacing: 8) {
-                        Image(systemName: "calendar.badge.plus")
+                        Image(systemName: "shield.lefthalf.filled")
                             .font(.largeTitle)
-                            .foregroundStyle(.secondary)
-                        Text("No upcoming troops")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(WidgetTheme.crimson.opacity(0.5))
+                        Text("NO DEPLOYMENTS LOGGED")
+                            .font(.system(size: 11, design: .monospaced, weight: .bold))
+                            .foregroundColor(WidgetTheme.textSecondary)
                     }
                     Spacer()
                 }
@@ -327,7 +366,7 @@ struct LargeWidgetView: View {
                 ForEach(troops.prefix(4)) { troop in
                     TroopRowWidgetView(troop: troop)
                     if troop.id != troops.prefix(4).last?.id {
-                        Divider()
+                        Divider().background(WidgetTheme.border)
                     }
                 }
                 
@@ -335,14 +374,16 @@ struct LargeWidgetView: View {
                     Spacer()
                     HStack {
                         Spacer()
-                        Text("+\(troops.count - 4) more")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        Text("+\(troops.count - 4) MORE IN QUEUE")
+                            .font(.system(size: 9, design: .monospaced, weight: .medium))
+                            .foregroundColor(WidgetTheme.textSecondary)
                     }
                 }
             }
         }
-        .containerBackground(.fill.tertiary, for: .widget)
+        .containerBackground(for: .widget) {
+            WidgetTheme.backgroundGradient
+        }
     }
 }
 
@@ -350,63 +391,63 @@ struct TroopRowWidgetView: View {
     let troop: TroopWidgetData
     
     var body: some View {
-        HStack(spacing: 12) {
-            Circle()
-                .fill(troop.isActive ? Color.green : Color.blue)
-                .frame(width: 10, height: 10)
+        HStack(spacing: 10) {
+            Rectangle()
+                .fill(troop.isActive ? WidgetTheme.holoGreen : WidgetTheme.crimson)
+                .frame(width: 3, height: 32)
             
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
                     Text(troop.eventName)
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
+                        .font(.system(size: 12, design: .monospaced, weight: .bold))
+                        .foregroundColor(.white)
                         .lineLimit(1)
                     
                     if troop.isConfirmed {
                         Image(systemName: "checkmark.seal.fill")
-                            .foregroundColor(.green)
-                            .font(.caption2)
+                            .foregroundColor(WidgetTheme.holoGreen)
+                            .font(.system(size: 9))
                     }
                 }
                 
                 HStack(spacing: 6) {
                     Image(systemName: "calendar")
-                        .font(.system(size: 9))
+                        .font(.system(size: 8))
                     Text(troop.arrivalTime.formatted(date: .abbreviated, time: .omitted))
-                        .font(.caption2)
+                        .font(.system(size: 9, design: .monospaced))
                     
                     Image(systemName: "clock")
-                        .font(.system(size: 9))
+                        .font(.system(size: 8))
                     Text(troop.arrivalTime.formatted(date: .omitted, time: .shortened))
-                        .font(.caption2)
+                        .font(.system(size: 9, design: .monospaced))
                     
                     if !troop.city.isEmpty {
                         Image(systemName: "mappin")
-                            .font(.system(size: 9))
-                        Text(troop.city)
-                            .font(.caption2)
+                            .font(.system(size: 8))
+                        Text(troop.city.uppercased())
+                            .font(.system(size: 9, design: .monospaced))
                             .lineLimit(1)
                     }
                 }
-                .foregroundStyle(.secondary)
+                .foregroundColor(WidgetTheme.textSecondary)
             }
             
             Spacer()
             
-            VStack(alignment: .trailing, spacing: 4) {
+            VStack(alignment: .trailing, spacing: 3) {
                 Text(relativeTimeString(for: troop))
-                    .font(.caption)
-                    .fontWeight(.semibold)
-                    .foregroundColor(troop.isActive ? .green : .blue)
+                    .font(.system(size: 10, design: .monospaced, weight: .black))
+                    .tracking(0.5)
+                    .foregroundColor(troop.isActive ? WidgetTheme.holoGreen : WidgetTheme.alertRed)
                 
                 if !troop.costume.isEmpty {
-                    Text(troop.costume)
-                        .font(.system(size: 9))
-                        .padding(.horizontal, 6)
+                    Text(troop.costume.uppercased())
+                        .font(.system(size: 8, design: .monospaced, weight: .bold))
+                        .padding(.horizontal, 5)
                         .padding(.vertical, 2)
-                        .background(Color.blue.opacity(0.15))
-                        .foregroundColor(.blue)
-                        .cornerRadius(4)
+                        .background(WidgetTheme.crimson.opacity(0.2))
+                        .foregroundColor(WidgetTheme.alertRed)
+                        .cornerRadius(3)
                 }
             }
         }
@@ -414,18 +455,15 @@ struct TroopRowWidgetView: View {
     
     private func relativeTimeString(for troop: TroopWidgetData) -> String {
         if troop.isActive {
-            return "NOW"
+            return "ACTIVE"
         }
         let days = Calendar.current.dateComponents([.day], from: Date(), to: troop.arrivalTime).day ?? 0
         if days == 0 {
-            return "Today"
+            return "TODAY"
         } else if days == 1 {
-            return "Tomorrow"
-        } else if days < 7 {
-            return "In \(days) days"
+            return "T-1D"
         } else {
-            let weeks = days / 7
-            return weeks == 1 ? "1 week" : "\(weeks) weeks"
+            return "T-\(days)D"
         }
     }
 }
@@ -438,16 +476,16 @@ struct AccessoryCircularView: View {
             ZStack {
                 AccessoryWidgetBackground()
                 VStack(spacing: 2) {
-                    Image(systemName: "person.3.fill")
+                    Image(systemName: "shield.lefthalf.filled")
                         .font(.caption)
                     Text(daysUntil(nextTroop))
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.system(size: 13, design: .monospaced, weight: .black))
                 }
             }
         } else {
             ZStack {
                 AccessoryWidgetBackground()
-                Image(systemName: "person.3.fill")
+                Image(systemName: "shield.lefthalf.filled")
                     .font(.title3)
             }
         }
@@ -459,9 +497,9 @@ struct AccessoryCircularView: View {
         }
         let days = Calendar.current.dateComponents([.day], from: Date(), to: troop.arrivalTime).day ?? 0
         if days == 0 {
-            return "Today"
+            return "TDY"
         } else {
-            return "\(days)d"
+            return "T-\(days)"
         }
     }
 }
@@ -473,30 +511,32 @@ struct AccessoryRectangularView: View {
         if let nextTroop = troops.first {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    Image(systemName: "person.3.fill")
+                    Image(systemName: "shield.lefthalf.filled")
                         .font(.caption2)
-                    Text("NEXT TROOP")
-                        .font(.system(size: 9, weight: .bold))
+                    Text("NEXT DEPLOYMENT")
+                        .font(.system(size: 9, design: .monospaced, weight: .black))
+                        .tracking(0.5)
                 }
                 
                 Text(nextTroop.eventName)
-                    .font(.headline)
+                    .font(.system(.headline, design: .monospaced))
                     .lineLimit(1)
                 
                 Text(nextTroop.arrivalTime.formatted(date: .abbreviated, time: .shortened))
-                    .font(.caption)
+                    .font(.system(.caption, design: .monospaced))
             }
         } else {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    Image(systemName: "person.3.fill")
+                    Image(systemName: "shield.lefthalf.filled")
                         .font(.caption2)
-                    Text("STAR GARRISON")
-                        .font(.system(size: 9, weight: .bold))
+                    Text("IMPERIAL DISPATCH")
+                        .font(.system(size: 9, design: .monospaced, weight: .black))
+                        .tracking(0.5)
                 }
                 
-                Text("No upcoming troops")
-                    .font(.caption)
+                Text("No deployments")
+                    .font(.system(.caption, design: .monospaced))
             }
         }
     }
@@ -507,22 +547,22 @@ struct AccessoryInlineView: View {
     
     var body: some View {
         if let nextTroop = troops.first {
-            Text("\(Image(systemName: "person.3.fill")) \(nextTroop.eventName)")
+            Text("\(Image(systemName: "shield.lefthalf.filled")) \(nextTroop.eventName)")
         } else {
-            Text("\(Image(systemName: "person.3.fill")) No troops")
+            Text("\(Image(systemName: "shield.lefthalf.filled")) No deployments")
         }
     }
 }
 
-struct StarGarrisonTroopsWidget: Widget {
-    let kind: String = "StarGarrisonTroopsWidget"
+struct ImperialDispatchWidget: Widget {
+    let kind: String = "ImperialDispatchWidget"
 
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: kind, intent: ConfigurationAppIntent.self, provider: Provider()) { entry in
-            StarGarrisonTroopsWidgetEntryView(entry: entry)
+            ImperialDispatchWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Star Garrison Troops")
-        .description("View your upcoming 501st troop events.")
+        .configurationDisplayName("Imperial Dispatch")
+        .description("Monitor your upcoming 501st deployments.")
         .supportedFamilies([
             .systemSmall,
             .systemMedium,
@@ -535,13 +575,13 @@ struct StarGarrisonTroopsWidget: Widget {
 }
 
 #Preview(as: .systemSmall) {
-    StarGarrisonTroopsWidget()
+    ImperialDispatchWidget()
 } timeline: {
     TroopEntry(date: .now, troops: [.placeholder], configuration: ConfigurationAppIntent())
 }
 
 #Preview(as: .systemMedium) {
-    StarGarrisonTroopsWidget()
+    ImperialDispatchWidget()
 } timeline: {
     TroopEntry(date: .now, troops: [.placeholder, TroopWidgetData(
         id: UUID(),
@@ -555,7 +595,7 @@ struct StarGarrisonTroopsWidget: Widget {
 }
 
 #Preview(as: .systemLarge) {
-    StarGarrisonTroopsWidget()
+    ImperialDispatchWidget()
 } timeline: {
     TroopEntry(date: .now, troops: [
         .placeholder,

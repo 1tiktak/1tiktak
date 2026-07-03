@@ -28,39 +28,49 @@ struct AddTroopView: View {
                 locationSection
                 detailsSection
             }
-            .navigationTitle("Add Troop")
+            .scrollContentBackground(.hidden)
+            .background(ImperialTheme.backgroundGradient)
+            .navigationTitle("LOG DEPLOYMENT")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(ImperialTheme.background, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
+                    Button("ABORT") {
                         dismiss()
                     }
+                    .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                    .foregroundColor(ImperialTheme.textSecondary)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button("TRANSMIT") {
                         saveTroop()
                     }
                     .disabled(!isValid)
-                    .fontWeight(.semibold)
+                    .font(.system(.subheadline, design: .monospaced, weight: .bold))
+                    .foregroundColor(isValid ? ImperialTheme.crimson : ImperialTheme.textSecondary)
                 }
             }
         }
+        .preferredColorScheme(.dark)
     }
     
     private var eventSection: some View {
         Section {
-            TextField("Event Name", text: $eventName)
+            TextField("Operation Name", text: $eventName)
                 .textContentType(.organizationName)
             
-            TextField("Description (optional)", text: $eventDescription, axis: .vertical)
+            TextField("Mission Brief (optional)", text: $eventDescription, axis: .vertical)
                 .lineLimit(3...6)
             
-            Toggle("Confirmed", isOn: $isConfirmed)
+            Toggle("Attendance Confirmed", isOn: $isConfirmed)
+                .tint(ImperialTheme.crimson)
         } header: {
-            Text("Event Info")
+            Text("OPERATION INFO").imperialHeader()
         } footer: {
-            Text("Enter the name and details of the troop event.")
+            Text("Enter the name and details of the deployment.")
         }
+        .listRowBackground(ImperialTheme.panel)
     }
     
     private var dateTimeSection: some View {
@@ -74,7 +84,7 @@ struct AddTroopView: View {
             
             DatePicker("End Time", selection: $endTime, in: arrivalTime..., displayedComponents: [.date, .hourAndMinute])
         } header: {
-            Text("Date & Time")
+            Text("MISSION WINDOW").imperialHeader()
         } footer: {
             if endTime > arrivalTime {
                 let duration = endTime.timeIntervalSince(arrivalTime)
@@ -89,6 +99,7 @@ struct AddTroopView: View {
                 }
             }
         }
+        .listRowBackground(ImperialTheme.panel)
     }
     
     private var locationSection: some View {
@@ -108,21 +119,23 @@ struct AddTroopView: View {
                     .keyboardType(.numberPad)
             }
         } header: {
-            Text("Location")
+            Text("TARGET COORDINATES").imperialHeader()
         }
+        .listRowBackground(ImperialTheme.panel)
     }
     
     private var detailsSection: some View {
         Section {
-            TextField("Costume (e.g., TK-501, Vader)", text: $costume)
+            TextField("Armor / Costume (e.g., TK-501)", text: $costume)
             
-            TextField("Notes (optional)", text: $notes, axis: .vertical)
+            TextField("Field Notes (optional)", text: $notes, axis: .vertical)
                 .lineLimit(3...6)
         } header: {
-            Text("Additional Details")
+            Text("LOADOUT & INTEL").imperialHeader()
         } footer: {
-            Text("Add your costume ID and any notes for this troop.")
+            Text("Add your costume ID and any notes for this deployment.")
         }
+        .listRowBackground(ImperialTheme.panel)
     }
     
     private func saveTroop() {
